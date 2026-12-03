@@ -5,6 +5,10 @@ Neueste Version zuerst. Versionen der **SelfStore-Android-App** (Build = `versio
 
 ---
 
+## 1.5.11 · Build 43
+- 🇬🇧 **SelfBike** is now correctly recognised as installed: the store kept showing “Install” even after installing it, because SelfBike’s package name was missing from the visibility list. Now it shows “Reinstall / Open” like the other apps.
+- 🇩🇪 **SelfBike** wird jetzt korrekt als installiert erkannt: Der Store zeigte auch nach der Installation noch „Installieren“, weil SelfBikes Paketname in der Sichtbarkeitsliste fehlte. Jetzt erscheint „Neu installieren / Öffnen“ wie bei den anderen Apps.
+
 ## 1.5.8 · Build 40 🔒
 - 🇬🇧 The pairing endpoint must be **HTTPS**; APK downloads get **SHA-256-based file names** (no more hash-code collisions); build dependencies updated.
 - 🇩🇪 Der Pairing-Endpunkt muss **HTTPS** sein; APK-Downloads bekommen **SHA-256-basierte Dateinamen** (keine hashCode-Kollision mehr); Build-Abhängigkeiten aktualisiert.
