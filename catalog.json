@@ -15,7 +15,7 @@
       "author": "SelfCoder",
       "versionName": "1.5.12",
       "versionCode": 44,
-      "changelog": "SelfStore 1.5.8: HTTPS-Check in fetchPair (Pairing-Endpoint muss HTTPS sein), SHA-256-basierter Filenamen für APK-Downloads (keine hashCode-Kollision). Build-Abhängigkeiten aktualisiert.",
+      "changelog": "Kennt den neuen Signatur-Schlüssel von SelfAuthenticator (ab 2.7.1).",
       "apk": "https://github.com/s3lfcod3r/selfstore/releases/download/v1.5.12/SelfStore-v1.5.12.apk",
       "sha256": "74a2af613fe53e13682b5c60f83b1649fbad70c26421e873a91b0e10fdd52988",
       "i18n": {
@@ -165,7 +165,7 @@
       "author": "SelfCoder",
       "versionName": "2.7.1",
       "versionCode": 31,
-      "changelog": "Sicherheits-Härtung: schwache Server-Werte werden abgelehnt, „Sperren“ meldet auch beim Server ab, Auto-Sperre nach 5 Minuten (ohne Fingerabdruck) und kaputte QR-/Backup-Werte bringen die App nicht mehr zum Absturz.",
+      "changelog": "Eigener Release-Schlüssel: die alte App einmal deinstallieren und neu installieren, dann mit dem Master-Passwort anmelden – die Konten kommen vom Server zurück. Braucht SelfStore 1.5.12.",
       "apk": "https://github.com/s3lfcod3r/selfauthenticator/releases/download/v2.7.1/SelfAuthenticator-v2.7.1.apk",
       "sha256": "364b56d8b8ccc32361b0da5e47eaf01f3c3f3cadcb3f8ccc87cc416c6b384db0",
       "i18n": {
