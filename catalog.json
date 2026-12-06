@@ -388,11 +388,11 @@
       "icon": "icons/self-wg.png",
       "category": "Netzwerk",
       "author": "SelfCoder",
-      "versionName": "1.2.6",
-      "versionCode": 9,
+      "versionName": "1.2.7",
+      "versionCode": 10,
       "changelog": "Erste Store-Version.",
-      "apk": "https://github.com/s3lfcod3r/selfwg/releases/download/v1.2.6/selfwg-v1.2.6.apk",
-      "sha256": "c81150864594beecd47dca600f874a7aacca005f6a7b37d84a32ed74fc5d231a",
+      "apk": "https://github.com/s3lfcod3r/selfwg/releases/download/v1.2.7/selfwg-v1.2.7.apk",
+      "sha256": "ff5905d020830090f12b77e4823e2f2612afcc616ea105795870ec4711ed685e",
       "i18n": {
         "en": {
           "tagline": "WireGuard that stays up",
