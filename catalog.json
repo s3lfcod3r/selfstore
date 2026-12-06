@@ -165,7 +165,7 @@
       "author": "SelfCoder",
       "versionName": "2.7.0",
       "versionCode": 30,
-      "changelog": "Farbige Ablauf-Anzeige: Ring UND Code-Ziffern färben die verbleibende Zeit (teal → gelb → rot) und pulsieren in den letzten Sekunden — man sieht sofort, wenn ein Code gleich abläuft.",
+      "changelog": "Sicherheits-Härtung: schwache Server-Werte werden abgelehnt, „Sperren“ meldet auch beim Server ab, Auto-Sperre nach 5 Minuten (ohne Fingerabdruck) und kaputte QR-/Backup-Werte bringen die App nicht mehr zum Absturz.",
       "apk": "https://github.com/s3lfcod3r/selfauthenticator/releases/download/v2.7.0/SelfAuthenticator-v2.7.0.apk",
       "sha256": "14da4cafdee658b21a8beb7884b5c88307dbff6615e91fc58582f47860707ce5",
       "i18n": {
