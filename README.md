@@ -6,7 +6,7 @@
 *Dein eigener App-Store für alle Self-Projekte — ohne Google Play.*
 
 [![Catalog sync](https://github.com/s3lfcod3r/selfstore/actions/workflows/sync-catalog.yml/badge.svg)](https://github.com/s3lfcod3r/selfstore/actions/workflows/sync-catalog.yml)
-[![Version](https://img.shields.io/badge/version-1.5.11-33A78C)](https://github.com/s3lfcod3r/selfstore/releases/latest)
+[![Version](https://img.shields.io/badge/version-1.5.12-33A78C)](https://github.com/s3lfcod3r/selfstore/releases/latest)
 [![License](https://img.shields.io/badge/license-All%20rights%20reserved-8A9CAA)](LICENSE)
 [![Store](https://img.shields.io/website?url=https%3A%2F%2Fstore.selfcoder.de%2F&up_color=33a78c&up_message=online&label=catalog)](https://store.selfcoder.de/)
 ![Web](https://img.shields.io/badge/web-GitHub%20Pages-43D3AD)

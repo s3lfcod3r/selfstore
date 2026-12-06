@@ -5,6 +5,10 @@ Neueste Version zuerst. Versionen der **SelfStore-Android-App** (Build = `versio
 
 ---
 
+## 1.5.12 · Build 44 🔒
+- 🇬🇧 **SelfAuthenticator** now uses its own release key: the store checks the new signature fingerprint. After updating, reinstall SelfAuthenticator once (your accounts come back from your server).
+- 🇩🇪 **SelfAuthenticator** nutzt jetzt einen eigenen Release-Schlüssel: der Store prüft den neuen Signatur-Fingerabdruck. Nach dem Update SelfAuthenticator einmal neu installieren (die Konten kommen von deinem Server zurück).
+
 ## 1.5.11 · Build 43
 - 🇬🇧 **SelfBike** is now correctly recognised as installed: the store kept showing “Install” even after installing it, because SelfBike’s package name was missing from the visibility list. Now it shows “Reinstall / Open” like the other apps.
 - 🇩🇪 **SelfBike** wird jetzt korrekt als installiert erkannt: Der Store zeigte auch nach der Installation noch „Installieren“, weil SelfBikes Paketname in der Sichtbarkeitsliste fehlte. Jetzt erscheint „Neu installieren / Öffnen“ wie bei den anderen Apps.
