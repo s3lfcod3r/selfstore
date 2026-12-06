@@ -13,11 +13,11 @@
       "icon": "icons/self-store.png",
       "category": "System",
       "author": "SelfCoder",
-      "versionName": "1.5.11",
-      "versionCode": 43,
+      "versionName": "1.5.12",
+      "versionCode": 44,
       "changelog": "SelfStore 1.5.8: HTTPS-Check in fetchPair (Pairing-Endpoint muss HTTPS sein), SHA-256-basierter Filenamen für APK-Downloads (keine hashCode-Kollision). Build-Abhängigkeiten aktualisiert.",
-      "apk": "https://github.com/s3lfcod3r/selfstore/releases/download/v1.5.11/SelfStore-v1.5.11.apk",
-      "sha256": "da9a0c12a3a6fce9e64785975b7f1c44a8d726ec5d2be8c997ee3044799854e2",
+      "apk": "https://github.com/s3lfcod3r/selfstore/releases/download/v1.5.12/SelfStore-v1.5.12.apk",
+      "sha256": "74a2af613fe53e13682b5c60f83b1649fbad70c26421e873a91b0e10fdd52988",
       "i18n": {
         "en": {
           "tagline": "The Self app store",
