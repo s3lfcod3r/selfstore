@@ -313,11 +313,11 @@
       "icon": "icons/self-pooltracker.png",
       "category": "Werkzeuge",
       "author": "SelfCoder",
-      "versionName": "1.2.1",
-      "versionCode": 9,
+      "versionName": "1.3.0",
+      "versionCode": 10,
       "changelog": "Backup + Import (Daten als JSON zwischen Handy/Tablet/PC umziehen); Export lässt den Speicherort wählen. Auch als Webseite unter pool.selfcoder.de.",
       "apk": "https://github.com/s3lfcod3r/selfpooltracker/releases/download/1.3.0/selfpooltracker.apk",
-      "sha256": "d0e852b5781b18f2ad9619f63135aab6793f21be566f7f5a8720606bd18f5056",
+      "sha256": "42a96407d2cf5afa300ae4cf2d253f89da9d2347601252368fc0532d1bb66764",
       "i18n": {
         "en": {
           "tagline": "Your pool water values under control",
