@@ -5,6 +5,10 @@ Neueste Version zuerst. Versionen der **SelfStore-Android-App** (Build = `versio
 
 ---
 
+## 1.5.13 · Build 45
+- 🇬🇧 Phones and tablets now only show apps made for them: TV-only apps (e.g. a TV launcher) no longer appear there, just as phone-only apps were already hidden on TV boxes.
+- 🇩🇪 Handys und Tablets zeigen jetzt nur noch Apps, die für sie gemacht sind: reine TV-Apps (z. B. eine TV-Startseite) tauchen dort nicht mehr auf – so wie reine Handy-Apps auf TV-Boxen schon ausgeblendet waren.
+
 ## 1.5.12 · Build 44 🔒
 - 🇬🇧 **SelfAuthenticator** now uses its own release key: the store checks the new signature fingerprint. After updating, reinstall SelfAuthenticator once (your accounts come back from your server).
 - 🇩🇪 **SelfAuthenticator** nutzt jetzt einen eigenen Release-Schlüssel: der Store prüft den neuen Signatur-Fingerabdruck. Nach dem Update SelfAuthenticator einmal neu installieren (die Konten kommen von deinem Server zurück).
