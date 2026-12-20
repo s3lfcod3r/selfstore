@@ -1,6 +1,7 @@
 {
   "store": "SelfStore",
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
+
   "pairEndpoint": "https://selfstore-pair.s3lfcod3r.workers.dev",
   "_note": "Fester Katalog - nur Self-Projekte. Neue App = neuen Block in 'apps' anhaengen. 'apk' = Universal-APK (laeuft auf armv7 UND armv8). Fuer Apps mit Native-Libs stattdessen 'abis' nutzen: {\"armeabi-v7a\": \"...\", \"arm64-v8a\": \"...\"}. 'id' MUSS die echte applicationId sein, sonst funktioniert die Update-Erkennung nicht. Das 'i18n'-Feld (pro Sprache tagline/description/category) ist nur fuer die Landing-Sprachumschaltung; die App ignoriert es und zeigt die deutschen Basis-Felder.",
   "apps": [
@@ -388,11 +389,11 @@
       "icon": "icons/self-wg.png",
       "category": "Netzwerk",
       "author": "SelfCoder",
-      "versionName": "1.2.7",
-      "versionCode": 10,
-      "changelog": "Erste Store-Version.",
-      "apk": "https://github.com/s3lfcod3r/selfwg/releases/download/v1.2.7/selfwg-v1.2.7.apk",
-      "sha256": "ff5905d020830090f12b77e4823e2f2612afcc616ea105795870ec4711ed685e",
+      "versionName": "1.2.8",
+      "versionCode": 11,
+      "changelog": "WgFields-Template-Fix: insertAfterHeader verhindert JS-Fehler bei fehlenden #wgFields-Elementen.",
+      "apk": "https://github.com/s3lfcod3r/selfwg/releases/download/1.2.8/selfwg.apk",
+      "sha256": "2202698ead59a4991e54574deee9042c5f108590731d47175c08bdc9a67ad453",
       "i18n": {
         "en": {
           "tagline": "WireGuard that stays up",
