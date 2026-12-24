@@ -88,11 +88,11 @@
       "icon": "icons/self-mailer.png",
       "category": "Produktivität",
       "author": "SelfCoder",
-      "versionName": "1.98.3",
-      "versionCode": 137,
+      "versionName": "1.98.4",
+      "versionCode": 138,
       "changelog": "1.96.9 / Build 123: Aufräumdialog am PC und in der APK korrigiert. Suche und Trefferliste scrollen getrennt von Zielordner, Bestätigung und Schließen; Aktionen bleiben erreichbar. Checkboxen im Web korrekt ausgerichtet, Vorschau nach der Suche direkt sichtbar. APK gibt beim Suchen den Tastaturfokus frei. Weiterhin nur angezeigte Mails (maximal 100 pro Seite) nach zweiter Bestätigung verschieben. Zusätzliche Tests für veraltete Vorschauen und Fehlerfälle; reale Browserprüfung in sechs Bildschirmgrößen. Bisheriges Signaturzertifikat; aktualisiert auch Test-Build 122. Für beide Oberflächen Server und APK aktualisieren.",
-      "apk": "https://github.com/s3lfcod3r/selfmailer/releases/download/1.98.3/selfmailer.apk",
-      "sha256": "3e5088fe154e0c2d6ebca818b5dfabfd8ccd3d4c47186a97e94d362466e45b39",
+      "apk": "https://github.com/s3lfcod3r/selfmailer/releases/download/v1.98.4/SelfMailer-1.98.4.apk",
+      "sha256": "d82cae66beba4353b698d47d352f8c59ed52fbbe229710c440e19d491579e57d",
       "i18n": {
         "en": {
           "tagline": "Your own mail client",
