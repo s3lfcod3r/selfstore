@@ -388,11 +388,11 @@
       "icon": "icons/self-wg.png",
       "category": "Netzwerk",
       "author": "SelfCoder",
-      "versionName": "1.2.8",
-      "versionCode": 11,
+      "versionName": "1.2.9",
+      "versionCode": 12,
       "changelog": "WgFields-Template-Fix: insertAfterHeader verhindert JS-Fehler bei fehlenden #wgFields-Elementen.",
-      "apk": "https://github.com/s3lfcod3r/selfwg/releases/download/1.2.8/selfwg.apk",
-      "sha256": "2202698ead59a4991e54574deee9042c5f108590731d47175c08bdc9a67ad453",
+      "apk": "https://github.com/s3lfcod3r/selfwg/releases/download/1.2.9/selfwg-v1.2.9.apk",
+      "sha256": "5532be48fc125be0b165efe2f2bc500979dd74f5dbe7ca82869e916307e568e8",
       "i18n": {
         "en": {
           "tagline": "WireGuard that stays up",
