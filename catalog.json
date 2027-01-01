@@ -90,7 +90,7 @@
       "author": "SelfCoder",
       "versionName": "1.103.1",
       "versionCode": 145,
-      "changelog": "1.96.9 / Build 123: Aufräumdialog am PC und in der APK korrigiert. Suche und Trefferliste scrollen getrennt von Zielordner, Bestätigung und Schließen; Aktionen bleiben erreichbar. Checkboxen im Web korrekt ausgerichtet, Vorschau nach der Suche direkt sichtbar. APK gibt beim Suchen den Tastaturfokus frei. Weiterhin nur angezeigte Mails (maximal 100 pro Seite) nach zweiter Bestätigung verschieben. Zusätzliche Tests für veraltete Vorschauen und Fehlerfälle; reale Browserprüfung in sechs Bildschirmgrößen. Bisheriges Signaturzertifikat; aktualisiert auch Test-Build 122. Für beide Oberflächen Server und APK aktualisieren.",
+      "changelog": "1.103.1 / Build 145: „Ungeprüft laden“ aus Browser und App entfernt; nicht prüfbare Dateien und Virusfunde bleiben gesperrt. Fehlermeldungen nennen den konkreten Grund. Beim Ordner-Export steht die betroffene Mail im Text, auch mit Umlauten im Betreff oder Absender.",
       "apk": "https://github.com/s3lfcod3r/selfmailer/releases/download/v1.103.1/SelfMailer-1.103.1.apk",
       "sha256": "dc349ad6a16f848673e2d1e69e6985bb51a13a78eb83b23c21c91f74e3cb212e",
       "i18n": {
@@ -390,7 +390,7 @@
       "author": "SelfCoder",
       "versionName": "1.2.10",
       "versionCode": 13,
-      "changelog": "WgFields-Template-Fix: insertAfterHeader verhindert JS-Fehler bei fehlenden #wgFields-Elementen.",
+      "changelog": "1.2.10: Antwortet der Server nicht, bleibt der Tunnel an und die App zeigt „Warte auf Server“. Tunnelwechsel und automatisches Wiederverbinden wurden geprüft.",
       "apk": "https://github.com/s3lfcod3r/selfwg/releases/download/v1.2.10/selfwg-v1.2.10.apk",
       "sha256": "28a87b508427607dbfc45dc41c012859972ba99d741515f38d0ab09e3f1ef40d",
       "i18n": {
