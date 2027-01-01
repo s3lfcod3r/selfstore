@@ -388,11 +388,11 @@
       "icon": "icons/self-wg.png",
       "category": "Netzwerk",
       "author": "SelfCoder",
-      "versionName": "1.2.10",
-      "versionCode": 13,
+      "versionName": "1.2.11",
+      "versionCode": 14,
       "changelog": "1.2.10: Antwortet der Server nicht, bleibt der Tunnel an und die App zeigt „Warte auf Server“. Tunnelwechsel und automatisches Wiederverbinden wurden geprüft.",
-      "apk": "https://github.com/s3lfcod3r/selfwg/releases/download/v1.2.10/selfwg-v1.2.10.apk",
-      "sha256": "28a87b508427607dbfc45dc41c012859972ba99d741515f38d0ab09e3f1ef40d",
+      "apk": "https://github.com/s3lfcod3r/selfwg/releases/download/v1.2.11/selfwg-v1.2.11.apk",
+      "sha256": "c7a4dc4d0cc7a5e63b52da6e76637932402f0de412dd4b1da7a208972104fbe1",
       "i18n": {
         "en": {
           "tagline": "WireGuard that stays up",
