@@ -340,7 +340,9 @@
       var copyBtn = document.createElement("span");
       copyBtn.className = "copy";
       copyBtn.textContent = "copy";
-      copyBtn.addEventListener("click", function () {
+      copyBtn.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
         if (navigator.clipboard && apk) {
           navigator.clipboard.writeText(apk).then(function () {
             copyBtn.textContent = "ok";

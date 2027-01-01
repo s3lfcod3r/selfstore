@@ -231,6 +231,8 @@
       });
       if (res.ok) {
         show("ok", "ok");
+        $("send").disabled = false;
+        $("send").textContent = t("send");
       } else {
         show("err", "err_send");
         $("send").disabled = false;

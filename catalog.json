@@ -13,9 +13,9 @@
       "icon": "icons/self-store.png",
       "category": "System",
       "author": "SelfCoder",
-      "versionName": "1.5.13",
-      "versionCode": 45,
-      "changelog": "Kennt den neuen Signatur-Schlüssel von SelfAuthenticator (ab 2.7.1).",
+      "versionName": "1.5.14",
+      "versionCode": 46,
+      "changelog": "Sechs Fehler behoben: private Quellen bleiben sicher, Kopieren und Koppeln funktionieren zuverlässiger, und Updates wählen die richtige App-Quelle.",
       "apk": "https://github.com/s3lfcod3r/selfstore/releases/download/v1.5.13/SelfStore-v1.5.13.apk",
       "sha256": "c935e33df353771b1570e9c1de875ebd81b0810f7a2d98f29f3fc1de4ce4da71",
       "i18n": {
@@ -390,7 +390,7 @@
       "author": "SelfCoder",
       "versionName": "1.2.11",
       "versionCode": 14,
-      "changelog": "1.2.10: Antwortet der Server nicht, bleibt der Tunnel an und die App zeigt „Warte auf Server“. Tunnelwechsel und automatisches Wiederverbinden wurden geprüft.",
+      "changelog": "1.2.11: Die App lässt sich wieder auf älteren Geräten installieren, weil die bisherige Signatur wieder enthalten ist.",
       "apk": "https://github.com/s3lfcod3r/selfwg/releases/download/v1.2.11/selfwg-v1.2.11.apk",
       "sha256": "c7a4dc4d0cc7a5e63b52da6e76637932402f0de412dd4b1da7a208972104fbe1",
       "i18n": {

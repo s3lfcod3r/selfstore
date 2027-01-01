@@ -5,6 +5,12 @@ Neueste Version zuerst. Versionen der **SelfStore-Android-App** (Build = `versio
 
 ---
 
+## 1.5.14 · Build 46
+- 🇬🇧 Fixed six remaining issues: private sources are no longer overwritten after a read error; the copy button no longer starts a download; the pairing button resets after sending; the landing-page generator preserves newer functions; the official catalog wins duplicate apps during background updates; catalog checks now validate checksums and ABI addresses.
+- 🇩🇪 Sechs restliche Fehler behoben: Private Quellen werden nach einem Lesefehler nicht mehr überschrieben; der Kopier-Knopf startet keinen Download mehr; der Paarungs-Knopf wird nach dem Senden wieder normal; der Generator für die Startseite löscht keine neueren Funktionen; bei doppelten Apps gewinnt der offizielle Katalog auch im Hintergrund; der Katalog prüft jetzt Prüfsummen und ABI-Adressen.
+- 🇬🇧 The already repaired signature check remains unchanged and is included in this release.
+- 🇩🇪 Die bereits reparierte Signaturprüfung bleibt unverändert und ist in dieser Version enthalten.
+
 ## 1.5.13 · Build 45
 - 🇬🇧 Phones and tablets now only show apps made for them: TV-only apps (e.g. a TV launcher) no longer appear there, just as phone-only apps were already hidden on TV boxes.
 - 🇩🇪 Handys und Tablets zeigen jetzt nur noch Apps, die für sie gemacht sind: reine TV-Apps (z. B. eine TV-Startseite) tauchen dort nicht mehr auf – so wie reine Handy-Apps auf TV-Boxen schon ausgeblendet waren.

@@ -22,6 +22,12 @@ const LANGS = [
 ];
 // Sprachen mit uebersetzten App-Texten (Basis-Feld selbst = Deutsch).
 const APP_LANGS = ["en", "fr", "es", "it", "nl", "pl", "pt", "sv", "da", "cs", "el"];
+const APP_TEXT_FIELDS = ["tagline", "description", "category"];
+
+function isCompleteAppText(text) {
+  return text && typeof text === "object" && !Array.isArray(text) &&
+    APP_TEXT_FIELDS.every((field) => typeof text[field] === "string" && text[field].trim().length > 0);
+}
 
 // --- I18N-Objekt fuer app.js zusammenbauen (htmlLang ergaenzen) ---
 const I18N = {};
@@ -39,186 +45,102 @@ function asciiLiteral(obj, indent) {
   });
 }
 
-const APP_JS = `// SelfStore Landing - 12 Sprachen (i18n) + XSS-sicheres Katalog-Rendering
-// (textContent, nur HTTPS-Links). i18n-Strings sind hartkodierte Konstanten
-// (kein User-Input), daher ist innerHTML fuer die [data-i18n-html]-Elemente
-// unbedenklich. Generiert aus tools/i18n-data.json.
-(function () {
-  "use strict";
+// Finde das Semikolon am Ende einer Zuweisung, ohne Strings oder Kommentare
+// mitzuzaehlen. So bleiben auch manuelle Funktionen ausserhalb des Blocks erhalten.
+function findStatementEnd(source, start, name) {
+  let depth = 0;
+  let quote = null;
+  let escaped = false;
+  let lineComment = false;
+  let blockComment = false;
 
-  var SELF_APK = "https://store.selfcoder.de/selfstore.apk";
+  for (let i = start; i < source.length; i++) {
+    const c = source[i];
+    const next = source[i + 1];
 
-  // Reihenfolge = Anzeige im Sprachwaehler. label = nativer Sprachname.
-  var LANGS = ${asciiLiteral(LANGS, 0)};
-  var CODES = LANGS.map(function (l) { return l.code; });
-
-  var I18N = ${asciiLiteral(I18N, 4).replace(/\n/g, "\n  ")};
-
-  var STORE = { cat: null, lang: "de" };
-
-  function t(lang) {
-    return I18N[lang] || I18N.de;
-  }
-
-  function detectLang() {
-    try {
-      var s = localStorage.getItem("selfstore-lang");
-      if (CODES.indexOf(s) >= 0) return s;
-    } catch (e) {}
-    var n = (navigator.language || "en").toLowerCase().slice(0, 2);
-    return CODES.indexOf(n) >= 0 ? n : "en";
-  }
-
-  function httpsOnly(u) {
-    return typeof u === "string" && /^https:\\/\\//i.test(u) ? u : "#";
-  }
-  function allowedIcon(u) {
-    return typeof u === "string" && (/^https:\\/\\//i.test(u) || /^icons\\//.test(u));
-  }
-
-  // Uebersetzte App-Felder: Basis-Feld = Deutsch; sonst i18n[lang] -> i18n.en -> Basis.
-  function field(a, base, lang) {
-    if (lang !== "de" && a.i18n) {
-      var m = a.i18n[lang];
-      if (m && m[base]) return m[base];
-      var en = a.i18n.en;
-      if (en && en[base]) return en[base];
+    if (lineComment) {
+      if (c === "\n") lineComment = false;
+      continue;
     }
-    return a[base] || "";
+    if (blockComment) {
+      if (c === "*" && next === "/") {
+        blockComment = false;
+        i++;
+      }
+      continue;
+    }
+    if (quote) {
+      if (escaped) {
+        escaped = false;
+      } else if (c === "\\") {
+        escaped = true;
+      } else if (c === quote) {
+        quote = null;
+      }
+      continue;
+    }
+    if (c === "/" && next === "/") {
+      lineComment = true;
+      i++;
+      continue;
+    }
+    if (c === "/" && next === "*") {
+      blockComment = true;
+      i++;
+      continue;
+    }
+    if (c === "\"" || c === "'" || c === "`") {
+      quote = c;
+      continue;
+    }
+    if (c === "{" || c === "[" || c === "(") depth++;
+    if (c === "}" || c === "]" || c === ")") depth--;
+    if (depth < 0) throw new Error("Ungueltiger Wert fuer " + name);
+    if (c === ";" && depth === 0) return i;
   }
+  throw new Error("Ende von " + name + " in app.js nicht gefunden");
+}
 
-  function buildPicker() {
-    var sel = document.getElementById("lang-select");
-    if (!sel) return;
-    LANGS.forEach(function (l) {
-      var o = document.createElement("option");
-      o.value = l.code;
-      o.textContent = l.label;
-      sel.appendChild(o);
-    });
-    sel.addEventListener("change", function () {
-      setLang(sel.value);
-    });
+// Ersetze nur den Wert einer generierten Zuweisung. Der Rest der app.js,
+// einschliesslich manueller Funktionen und des Kopier-Fixes, bleibt unveraendert.
+function replaceGeneratedValue(source, name, value) {
+  const pattern = new RegExp("(^|\\n)([ \\t]*)var[ \\t]+" + name + "[ \\t]*=[ \\t]*", "g");
+  let match;
+  let found = null;
+  let count = 0;
+  while ((match = pattern.exec(source)) !== null) {
+    count++;
+    found = match;
   }
-
-  function applyStatic(lang) {
-    var d = t(lang);
-    document.documentElement.lang = d.htmlLang;
-    document.title = d.title;
-    document.querySelectorAll("[data-i18n]").forEach(function (el) {
-      var k = el.getAttribute("data-i18n");
-      if (d[k] != null) el.textContent = d[k];
-    });
-    document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
-      var k = el.getAttribute("data-i18n-html");
-      if (d[k] != null) el.innerHTML = d[k];
-    });
-    var su = document.getElementById("self-url");
-    if (su) su.textContent = SELF_APK;
-    var upd = document.getElementById("updated");
-    if (upd && STORE.cat) upd.textContent = d.updated_prefix + " " + (STORE.cat.updated || "");
-    var sel = document.getElementById("lang-select");
-    if (sel) sel.value = lang;
+  if (count !== 1) {
+    throw new Error("Erwartet genau ein var " + name + " in app.js, gefunden: " + count);
   }
+  const start = found.index + found[0].length;
+  const end = findStatementEnd(source, start, name);
+  return source.slice(0, start) + value + source.slice(end);
+}
 
-  function renderApps(lang) {
-    var cat = STORE.cat;
-    if (!cat) return;
-    var host = document.getElementById("apps");
-    host.textContent = "";
-    (cat.apps || []).forEach(function (a) {
-      var apk = httpsOnly(a.apk || (a.abis && (a.abis["arm64-v8a"] || a.abis["armeabi-v7a"])));
+function buildAppJs(source) {
+  let updated = replaceGeneratedValue(source, "LANGS", asciiLiteral(LANGS, 0));
+  updated = replaceGeneratedValue(
+    updated,
+    "I18N",
+    asciiLiteral(I18N, 4).replace(/\n/g, "\n  ")
+  );
+  return updated;
+}
 
-      var card = document.createElement("div");
-      card.className = "app";
-
-      var img = document.createElement("img");
-      img.alt = "";
-      if (allowedIcon(a.icon)) img.src = a.icon;
-      img.addEventListener("error", function () {
-        img.style.visibility = "hidden";
-      });
-
-      var meta = document.createElement("div");
-      meta.className = "meta";
-
-      var name = document.createElement("div");
-      name.className = "name";
-      name.textContent = a.name || a.id || "";
-
-      var tl = document.createElement("div");
-      tl.className = "tl";
-      tl.textContent = field(a, "tagline", lang);
-
-      var desc = document.createElement("div");
-      desc.className = "desc";
-      desc.textContent = field(a, "description", lang);
-
-      var ver = document.createElement("div");
-      ver.className = "ver";
-      ver.textContent = "v" + (a.versionName || "?") + " \\u00b7 " + field(a, "category", lang);
-
-      meta.appendChild(name);
-      meta.appendChild(tl);
-      meta.appendChild(desc);
-      meta.appendChild(ver);
-
-      var link = document.createElement("a");
-      link.className = "btn ghost";
-      link.textContent = "APK";
-      link.href = apk;
-
-      card.appendChild(img);
-      card.appendChild(meta);
-      card.appendChild(link);
-      host.appendChild(card);
-    });
-  }
-
-  function showError(lang) {
-    var host = document.getElementById("apps");
-    if (!host) return;
-    host.textContent = "";
-    var d = document.createElement("div");
-    d.className = "card";
-    d.textContent = t(lang).apps_error;
-    host.appendChild(d);
-  }
-
-  function setLang(lang) {
-    STORE.lang = lang;
-    try {
-      localStorage.setItem("selfstore-lang", lang);
-    } catch (e) {}
-    applyStatic(lang);
-    if (STORE.cat) renderApps(lang);
-  }
-
-  // --- Init ---
-  var dl = document.getElementById("dl-self");
-  if (dl) dl.href = SELF_APK;
-
-  buildPicker();
-  STORE.lang = detectLang();
-  applyStatic(STORE.lang);
-
-  fetch("catalog.json", { cache: "no-cache" })
-    .then(function (r) {
-      return r.json();
-    })
-    .then(function (cat) {
-      STORE.cat = cat;
-      applyStatic(STORE.lang);
-      renderApps(STORE.lang);
-    })
-    .catch(function () {
-      showError(STORE.lang);
-    });
-})();
-`;
-
-fs.writeFileSync(path.join(REPO, "app.js"), APP_JS, "utf8");
-console.log("app.js geschrieben (" + APP_JS.length + " Bytes)");
+// Keine komplette app.js aus einem Template neu schreiben: Die vorhandene Datei
+// ist die manuelle Basis. Nur LANGS und I18N sind generierte Bestandteile.
+const appJsPath = path.join(REPO, "app.js");
+const currentAppJs = fs.readFileSync(appJsPath, "utf8");
+const APP_JS = buildAppJs(currentAppJs);
+if (APP_JS !== currentAppJs) {
+  fs.writeFileSync(appJsPath, APP_JS, "utf8");
+  console.log("app.js aktualisiert (" + APP_JS.length + " Bytes)");
+} else {
+  console.log("app.js unveraendert (" + APP_JS.length + " Bytes)");
+}
 
 // Cache-Busting: index.html laedt app.js mit ?v=<Kurz-Hash>. Ohne Anpassung
 // zeigt der Browser (und der 10-Minuten-CDN-Cache) nach einer Regenerierung
@@ -242,11 +164,16 @@ for (const app of cat.apps || []) {
   delete app.taglineEn;
   delete app.descriptionEn;
   delete app.categoryEn;
-  const i18n = {};
+  const existingI18n = app.i18n || {};
+  const i18n = Object.assign({}, existingI18n);
   for (const lang of APP_LANGS) {
     const tx = DATA.appTexts[lang] && DATA.appTexts[lang][app.id];
-    if (!tx) throw new Error("App-Text fehlt: " + lang + "/" + app.id);
-    i18n[lang] = tx;
+    const existing = existingI18n[lang];
+    const merged = tx ? Object.assign({}, existing, tx) : existing;
+    if (!isCompleteAppText(merged)) {
+      throw new Error("App-Text fehlt: " + lang + "/" + app.id);
+    }
+    i18n[lang] = merged;
   }
   app.i18n = i18n;
   patched++;
