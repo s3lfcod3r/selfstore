@@ -16,8 +16,8 @@
       "versionName": "1.5.14",
       "versionCode": 46,
       "changelog": "Sechs Fehler behoben: private Quellen bleiben sicher, Kopieren und Koppeln funktionieren zuverlässiger, und Updates wählen die richtige App-Quelle.",
-      "apk": "https://github.com/s3lfcod3r/selfstore/releases/download/v1.5.13/SelfStore-v1.5.13.apk",
-      "sha256": "c935e33df353771b1570e9c1de875ebd81b0810f7a2d98f29f3fc1de4ce4da71",
+      "apk": "https://github.com/s3lfcod3r/selfstore/releases/download/v1.5.14/SelfStore-v1.5.14.apk",
+      "sha256": "399c8c13f5f6f38011c7cb1c18063f1ebd9179c1c54dcecf8b5ca016f2854dde",
       "i18n": {
         "en": {
           "tagline": "The Self app store",
